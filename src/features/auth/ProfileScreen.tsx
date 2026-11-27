@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { AppButton, AppIcon } from '../../components';
 import { useAppDispatch, useAppSelector } from '../../app/store';
@@ -35,10 +36,11 @@ export const ProfileScreen: React.FC = () => {
   };
 
   return (
-    <ScrollView
-      style={[styles.container, { backgroundColor: theme.background }]}
-      contentContainerStyle={[styles.content, { padding: spacing.lg }]}
-    >
+    <SafeAreaView edges={['top']} style={[styles.container, { backgroundColor: theme.background }]}>
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={[styles.content, { padding: spacing.lg }]}
+      >
       {/* Header Profile Card */}
       <View
         style={[
@@ -177,21 +179,21 @@ export const ProfileScreen: React.FC = () => {
         </Text>
 
         <View style={styles.infoRow}>
-          <Text style={[typography.caption, { color: theme.textSecondary }]}>Index Number</Text>
+          <Text style={[typography.caption, { color: theme.textSecondary }]}>App Topic</Text>
           <Text style={[typography.caption, { color: theme.textPrimary, fontWeight: '700' }]}>
-            234041M
+            Discovery App (React Native)
           </Text>
         </View>
 
         <View style={styles.infoRow}>
-          <Text style={[typography.caption, { color: theme.textSecondary }]}>Domain (digit 1)</Text>
+          <Text style={[typography.caption, { color: theme.textSecondary }]}>Domain</Text>
           <Text style={[typography.caption, { color: theme.textPrimary, fontWeight: '700' }]}>
             Books & Reading (Open Library)
           </Text>
         </View>
 
         <View style={styles.infoRow}>
-          <Text style={[typography.caption, { color: theme.textSecondary }]}>Twist (digit 4)</Text>
+          <Text style={[typography.caption, { color: theme.textSecondary }]}>Twist Feature</Text>
           <Text style={[typography.caption, { color: theme.textPrimary, fontWeight: '700' }]}>
             Personal Notes & Photos
           </Text>
@@ -214,7 +216,8 @@ export const ProfileScreen: React.FC = () => {
         onPress={handleLogout}
         style={{ marginTop: spacing.xl }}
       />
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 

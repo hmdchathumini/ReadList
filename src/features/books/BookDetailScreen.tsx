@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { AppButton, AppIcon, ErrorView, LoadingView } from '../../components';
 import { useGetBookDetailsQuery } from '../../api/booksApi';
@@ -174,7 +175,7 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <SafeAreaView edges={['top', 'bottom']} style={[styles.container, { backgroundColor: theme.background }]}>
       {/* Custom Header Bar */}
       <View
         style={[
@@ -670,7 +671,7 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
           </View>
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 };
 

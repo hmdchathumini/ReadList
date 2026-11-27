@@ -8,6 +8,7 @@ import {
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { BookCard, EmptyState } from '../../components';
 import { useAppDispatch, useAppSelector } from '../../app/store';
@@ -30,7 +31,7 @@ export const FavouritesScreen: React.FC<Props> = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <SafeAreaView edges={['top']} style={[styles.container, { backgroundColor: theme.background }]}>
       {/* Header */}
       <View
         style={[
@@ -77,7 +78,7 @@ export const FavouritesScreen: React.FC<Props> = () => {
           onAction={() => rootNavigation.navigate('Main', { screen: 'HomeTab' })}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 };
 

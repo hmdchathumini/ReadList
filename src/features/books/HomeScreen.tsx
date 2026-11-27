@@ -11,11 +11,13 @@ import {
 } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { AppIcon, BookCard, EmptyState, ErrorView, LoadingView } from '../../components';
 import { useGetBooksQuery } from '../../api/booksApi';
 import { useAppDispatch, useAppSelector } from '../../app/store';
 import { toggleFavourite } from '../favourites/favouritesSlice';
+import { useDebounce } from '../../hooks/useDebounce';
 import { BookItem } from '../../types/book';
 import { RootStackParamList } from '../../types/navigation';
 
@@ -39,10 +41,11 @@ export const HomeScreen: React.FC = () => {
   const favourites = useAppSelector((state) => state.favourites.items);
 
   const [searchQuery, setSearchQuery] = useState('');
+  const debouncedQuery = useDebounce(searchQuery, 450);
   const [activeCategory, setActiveCategory] = useState<string>('Fiction');
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  // RTK Query hook
+  // RTK Query hook (uses debounced search query to avoid spamming API)
   const {
     data: books,
     isLoading,
@@ -50,8 +53,8 @@ export const HomeScreen: React.FC = () => {
     refetch,
     isFetching,
   } = useGetBooksQuery({
-    query: searchQuery.trim().length > 0 ? searchQuery : undefined,
-    subject: searchQuery.trim().length > 0 ? undefined : activeCategory,
+    query: debouncedQuery.trim().length > 0 ? debouncedQuery : undefined,
+    subject: debouncedQuery.trim().length > 0 ? undefined : activeCategory,
   });
 
   const handleRefresh = async () => {
@@ -66,7 +69,7 @@ export const HomeScreen: React.FC = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
+    <SafeAreaView edges={['top']} style={[styles.container, { backgroundColor: theme.background }]}>
       {/* Top Header with User Greeting */}
       <View
         style={[
@@ -228,7 +231,7 @@ export const HomeScreen: React.FC = () => {
           }}
         />
       )}
-    </View>
+    </SafeAreaView>
   );
 };
 
