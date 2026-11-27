@@ -51,6 +51,7 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
   const [isNoteModalVisible, setIsNoteModalVisible] = useState(false);
   const [noteInput, setNoteInput] = useState('');
   const [isPhotoPickerVisible, setIsPhotoPickerVisible] = useState(false);
+  const [isPhotoPreviewVisible, setIsPhotoPreviewVisible] = useState(false);
 
   // Toggle favourite
   const handleToggleFav = () => {
@@ -488,7 +489,12 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
                 </View>
 
                 {favouriteItem.photoUri ? (
-                  <View style={{ marginTop: spacing.sm }}>
+                  <TouchableOpacity
+                    activeOpacity={0.85}
+                    onPress={() => setIsPhotoPreviewVisible(true)}
+                    style={{ marginTop: spacing.sm }}
+                    accessibilityLabel="View full size photo"
+                  >
                     <Image
                       source={{ uri: favouriteItem.photoUri }}
                       style={[
@@ -500,7 +506,7 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
                       ]}
                       resizeMode="cover"
                     />
-                  </View>
+                  </TouchableOpacity>
                 ) : (
                   <TouchableOpacity
                     onPress={() => setIsPhotoPickerVisible(true)}
@@ -671,6 +677,31 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
           </View>
         </View>
       </Modal>
+
+      {/* Full-Screen Photo Preview Modal */}
+      <Modal
+        visible={isPhotoPreviewVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setIsPhotoPreviewVisible(false)}
+      >
+        <View style={styles.previewBackdrop}>
+          <TouchableOpacity
+            onPress={() => setIsPhotoPreviewVisible(false)}
+            style={styles.previewCloseButton}
+            accessibilityLabel="Close photo preview"
+          >
+            <AppIcon name="x" size={26} color="#FFFFFF" />
+          </TouchableOpacity>
+          {favouriteItem?.photoUri ? (
+            <Image
+              source={{ uri: favouriteItem.photoUri }}
+              style={styles.previewFullImage}
+              resizeMode="contain"
+            />
+          ) : null}
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -809,5 +840,28 @@ const styles = StyleSheet.create({
   },
   modalActionsRow: {
     flexDirection: 'row',
+  },
+  previewBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.92)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+  },
+  previewCloseButton: {
+    position: 'absolute',
+    top: 48,
+    right: 20,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
+  previewFullImage: {
+    width: '100%',
+    height: '80%',
   },
 });
