@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { AuthState } from '../../types/auth';
+import { AuthState, User } from '../../types/auth';
 import { LoginFormValues, RegisterFormValues } from '../auth/schemas';
 import {
   clearAuthToken,
@@ -77,6 +77,30 @@ export const logoutUser = createAsyncThunk('auth/logoutUser', async () => {
   return null;
 });
 
+export const updateUserProfile = createAsyncThunk(
+  'auth/updateUserProfile',
+  async (
+    updates: Partial<Pick<User, 'firstName' | 'lastName' | 'username' | 'email' | 'image'>>,
+    { getState, rejectWithValue }
+  ) => {
+    try {
+      const state = getState() as { auth: AuthState };
+      if (!state.auth.user) {
+        return rejectWithValue('No active user session found');
+      }
+
+      const updatedUser: User = {
+        ...state.auth.user,
+        ...updates,
+      };
+      await saveCachedUserProfile(updatedUser);
+      return updatedUser;
+    } catch (err: any) {
+      return rejectWithValue(err.message || 'Failed to update profile');
+    }
+  }
+);
+
 export const authSlice = createSlice({
   name: 'auth',
   initialState,
@@ -131,6 +155,12 @@ export const authSlice = createSlice({
       state.token = null;
       state.isAuthenticated = false;
       state.isLoading = false;
+      state.error = null;
+    });
+
+    // updateUserProfile
+    builder.addCase(updateUserProfile.fulfilled, (state, action) => {
+      state.user = action.payload;
       state.error = null;
     });
   },

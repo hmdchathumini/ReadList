@@ -150,6 +150,22 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   };
 
+  // Explicit save confirmation for note & photo
+  const handleSaveNoteAndPhoto = () => {
+    if (!favouriteItem?.note && !favouriteItem?.photoUri) {
+      Alert.alert(
+        'Nothing to Save Yet',
+        'Attach a personal note or a photo first, then tap Save.'
+      );
+      return;
+    }
+
+    Alert.alert(
+      'Saved',
+      'Your personal note and photo are saved and will remain here even after you restart the app.'
+    );
+  };
+
   // Remove photo
   const handleDeletePhoto = () => {
     Alert.alert('Remove Photo', 'Are you sure you want to remove the attached photo?', [
@@ -353,7 +369,7 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
           ]}
         >
           <View style={styles.twistHeaderRow}>
-            <View style={styles.twistHeaderLeft}>
+            <View style={[styles.twistHeaderLeft, { flex: 1, paddingRight: spacing.sm }]}>
               <View
                 style={[
                   styles.twistIconBadge,
@@ -366,20 +382,25 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
                   color={isFavourite ? theme.primary : theme.textMuted}
                 />
               </View>
-              <Text style={[typography.h3, { color: theme.textPrimary, marginLeft: spacing.sm }]}>
+              <Text
+                style={[typography.h3, { color: theme.textPrimary, marginLeft: spacing.sm, flexShrink: 1 }]}
+                numberOfLines={1}
+              >
                 Personal Notes & Photo
               </Text>
             </View>
-            <View
-              style={[
-                styles.twistPill,
-                { backgroundColor: theme.primaryLight },
-              ]}
-            >
-              <Text style={[typography.small, { color: theme.primaryDark, fontWeight: '700' }]}>
-                Twist Feature
-              </Text>
-            </View>
+            {isFavourite && (favouriteItem.note || favouriteItem.photoUri) ? (
+              <View
+                style={[
+                  styles.twistPill,
+                  { backgroundColor: theme.primaryLight },
+                ]}
+              >
+                <Text style={[typography.small, { color: theme.primaryDark, fontWeight: '700' }]}>
+                  Saved
+                </Text>
+              </View>
+            ) : null}
           </View>
 
           {isFavourite ? (
@@ -531,6 +552,15 @@ export const BookDetailScreen: React.FC<Props> = ({ route, navigation }) => {
                   </TouchableOpacity>
                 )}
               </View>
+              {/* Explicit Save Button for Clear UX */}
+              <AppButton
+                title="Save Note & Photo"
+                iconName="check-circle"
+                variant="primary"
+                size="md"
+                onPress={handleSaveNoteAndPhoto}
+                style={{ marginTop: spacing.lg }}
+              />
             </View>
           ) : (
             <View style={{ marginTop: spacing.md, alignItems: 'center' }}>

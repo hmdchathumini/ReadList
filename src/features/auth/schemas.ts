@@ -34,3 +34,24 @@ export const registerSchema = z
   });
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;
+
+export const profileSchema = z.object({
+  firstName: z
+    .string()
+    .trim()
+    .min(1, 'First name is required')
+    .min(2, 'First name must be at least 2 characters'),
+  lastName: z
+    .string()
+    .trim()
+    .min(1, 'Last name is required')
+    .min(2, 'Last name must be at least 2 characters'),
+  username: z
+    .string()
+    .trim()
+    .min(1, 'Username is required')
+    .min(3, 'Username must be at least 3 characters'),
+  email: z.string().trim().min(1, 'Email is required').email('Enter a valid email address'),
+});
+
+export type ProfileFormValues = z.infer<typeof profileSchema>;

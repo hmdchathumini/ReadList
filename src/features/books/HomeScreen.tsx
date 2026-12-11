@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   FlatList,
+  Image,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -92,14 +93,22 @@ export const HomeScreen: React.FC = () => {
               {user?.firstName ? `${user.firstName} ${user.lastName || ''}` : user?.username || 'Reader'}
             </Text>
           </View>
-          <View
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Main', { screen: 'ProfileTab' })}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Open profile"
             style={[
               styles.avatarMini,
               { backgroundColor: theme.primaryLight, borderColor: theme.primary },
             ]}
           >
-            <AppIcon name="book" size={20} color={theme.primary} />
-          </View>
+            {user?.image ? (
+              <Image source={{ uri: user.image }} style={styles.avatarImage} />
+            ) : (
+              <AppIcon name="user" size={20} color={theme.primary} />
+            )}
+          </TouchableOpacity>
         </View>
 
         {/* Search Bar */}
@@ -248,12 +257,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   avatarMini: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     borderWidth: 1.5,
     justifyContent: 'center',
     alignItems: 'center',
+    overflow: 'hidden',
+  },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
   },
   searchBar: {
     flexDirection: 'row',

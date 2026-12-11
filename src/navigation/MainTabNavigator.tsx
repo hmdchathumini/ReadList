@@ -1,5 +1,6 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MainTabParamList } from '../types/navigation';
 import { HomeScreen } from '../features/books/HomeScreen';
 import { FavouritesScreen } from '../features/favourites/FavouritesScreen';
@@ -23,6 +24,7 @@ const UserIcon = ({ color, size }: { color: string; size?: number }) => (
 
 export const MainTabNavigator: React.FC = () => {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -34,8 +36,8 @@ export const MainTabNavigator: React.FC = () => {
           backgroundColor: theme.surface,
           borderTopColor: theme.border,
           borderTopWidth: 1,
-          height: 64,
-          paddingBottom: 8,
+          height: 58 + insets.bottom,
+          paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 8,
         },
         tabBarLabelStyle: {
