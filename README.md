@@ -41,11 +41,11 @@ A cross-platform React Native book discovery and personal reading journal app po
 
 | Login | Discover (Home) | Book Details |
 | :---: | :---: | :---: |
-| ![Login](assets/screenshots/login.png) | ![Home](assets/screenshots/home.png) | ![Book Details](assets/screenshots/details.png) |
+| ![Login](assets/screenshots/login.png) | ![Home](assets/screenshots/home.jpg) | ![Book Details](assets/screenshots/details.jpg) |
 
 | Wishlist (Favourites) | Personal Notes & Photo | Profile & Dark Mode |
 | :---: | :---: | :---: |
-| ![Favourites](assets/screenshots/favourites.png) | ![Notes and Photo](assets/screenshots/twist.png) | ![Profile](assets/screenshots/profile.png) |
+| ![Favourites](assets/screenshots/favourites.png) | ![Notes and Photo](assets/screenshots/twist.jpg) | ![Profile](assets/screenshots/profile.jpg) |
 
 ---
 
